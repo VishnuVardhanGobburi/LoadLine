@@ -1,0 +1,64 @@
+{
+  "production_model": "xgboost",
+  "region": "PJM",
+  "target": "Next-hour PJM demand in megawatthours",
+  "features": [
+    "hour",
+    "dow",
+    "month",
+    "lag_1",
+    "lag_24",
+    "lag_168",
+    "roll_24",
+    "roll_168"
+  ],
+  "accepted": true,
+  "baseline_mae_mwh": 1670.0,
+  "train_rows": 66317,
+  "train_mean_mwh": 92527.1,
+  "train_std_mwh": 16019.3,
+  "trained_through_utc": "2026-11-08 21:00:00+00:00",
+  "scored_through_utc": "2026-12-06 22:00:00+00:00",
+  "test": {
+    "mae_mwh": 731.7,
+    "rmse_mwh": 1003.4
+  },
+  "next_hour": {
+    "period_utc": "2026-12-06 23:00:00+00:00",
+    "predicted_mwh": 98877.7,
+    "observed_period_utc": "2026-12-06 22:00:00+00:00",
+    "observed_mwh": 94318.0
+  },
+  "models": [
+    {
+      "name": "linear",
+      "role": "candidate",
+      "mae_mwh": 1446.4,
+      "rmse_mwh": 1920.8
+    },
+    {
+      "name": "random_forest",
+      "role": "candidate",
+      "mae_mwh": 678.2,
+      "rmse_mwh": 904.8
+    },
+    {
+      "name": "xgboost",
+      "role": "production",
+      "mae_mwh": 626.7,
+      "rmse_mwh": 857.4
+    },
+    {
+      "name": "persistence",
+      "role": "baseline",
+      "mae_mwh": 1670.0,
+      "rmse_mwh": 2237.3
+    },
+    {
+      "name": "same_hour_last_week",
+      "role": "baseline",
+      "mae_mwh": 4880.3,
+      "rmse_mwh": 5719.8
+    }
+  ]
+}

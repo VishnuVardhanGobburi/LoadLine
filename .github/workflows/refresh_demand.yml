@@ -1,0 +1,42 @@
+name: Refresh demand
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-demand
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pull dependencies
+        run: pip install pandas requests
+
+      - name: Append new PJM hours
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: python scripts/update_demand.py
+
+      - name: Commit the demand file
+        run: |
+          git add data/pjm_api_hourly.csv
+          if git diff --staged --quiet; then
+            echo "Demand file is already current."
+          else
+            git -c user.name="LoadLine" -c user.email="loadline@users.noreply.github.com" \
+              commit -m "Update PJM demand through the latest published hour."
+            git push
+          fi

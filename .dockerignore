@@ -1,0 +1,8 @@
+.env
+.streamlit/secrets.toml
+.git
+*.ipynb
+.ipynb_checkpoints
+**/__pycache__
+**/.ipynb_checkpoints
+.DS_Store
