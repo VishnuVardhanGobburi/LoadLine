@@ -192,24 +192,24 @@ def overview():
 
     st.title("Why the next hour?")
     st.markdown(
-        "A facilities planner sees PJM’s next hour of demand **while that hour can still be planned**."
+        "The goal of the project is for a facilities planner to see PJM’s next hour of demand **while that hour can still be planned**."
     )
 
-    st.subheader("The problem")
-    st.markdown(
-        "PJM demand moves by tens of thousands of megawatthours between the night and late afternoon, "
-        "and between a weekday and a weekend. The official number for an hour is published after that "
-        f"hour is over, so the decision for it is already made. Guessing from the last hour misses by "
-        f"**{last_hour:,.0f} MWh** on the validation window. Repeating the same hour last week misses by "
-        f"**{last_week:,.0f} MWh**."
-    )
-
-    st.subheader("The benefit")
-    st.markdown(
-        "A higher next hour is the cue to shift flexible load before the hour starts: ease cooling, "
-        "delay a batch of work, or wait to charge equipment. A flat or lower hour means those cuts can wait. "
-        "The number is PJM’s total demand, so it times when the regional grid is tightening."
-    )
+    problem, benefit = st.columns(2, gap="medium")
+    with problem.container(border=True):
+        st.subheader("The problem")
+        st.markdown(
+            "The official hour is published after it ends, so the planning decision is already made. "
+            f"Guessing from the last hour misses by **{last_hour:,.0f} MWh**. "
+            f"Repeating the same hour last week misses by **{last_week:,.0f} MWh**."
+        )
+    with benefit.container(border=True):
+        st.subheader("Benefit by solving the problem")
+        st.markdown(
+            "A higher next hour is the cue to ease cooling, delay a batch, or wait to charge "
+            "before that hour starts. A flat or lower hour means those cuts can wait. "
+            "The figure is PJM’s total, so it shows when the regional grid is tightening."
+        )
 
     st.subheader("How it was solved")
     components.html(DIAGRAM, height=500, scrolling=False)
