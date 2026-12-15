@@ -241,18 +241,15 @@ def metric_cards(items):
 
 def prediction():
     _series, registry, upcoming, prediction_mwh, observed, recent = prepare()
+    next_hour = upcoming["period"].iloc[0].strftime("%Y-%m-%d %H:%M UTC")
+    observed_hour = upcoming["observed_period"].iloc[0].strftime("%Y-%m-%d %H:%M UTC")
     st.title("What is the next hour?")
     metric_cards(
         [
-            ("Predicted next hour", f"{prediction_mwh:,.0f} MWh"),
-            ("Latest observed hour", f"{observed:,.0f} MWh"),
+            (f"Predicted next hour: {next_hour}", f"{prediction_mwh:,.0f} MWh"),
+            (f"Latest observed hour: {observed_hour}", f"{observed:,.0f} MWh"),
             ("Predicted change from last hour", f"{prediction_mwh - observed:,.0f} MWh"),
         ]
-    )
-    st.write(
-        f"Next hour: {upcoming['period'].iloc[0].strftime('%Y-%m-%d %H:%M UTC')}. "
-        f"Based on demand through {upcoming['observed_period'].iloc[0].strftime('%Y-%m-%d %H:%M UTC')}. "
-        f"Production model: {registry['production_model']}."
     )
     chart = recent.set_index("period")[["value", "predicted_mwh"]].rename(
         columns={"value": "Actual", "predicted_mwh": "Predicted"}
