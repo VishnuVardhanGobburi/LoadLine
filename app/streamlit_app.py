@@ -242,10 +242,6 @@ def metric_cards(items):
 def prediction():
     _series, registry, upcoming, prediction_mwh, observed, recent = prepare()
     st.title("What is the next hour?")
-    st.caption(
-        "Demand values are from the U.S. Energy Information Administration. "
-        "This figure is the LoadLine model, not an EIA forecast."
-    )
     metric_cards(
         [
             ("Predicted next hour", f"{prediction_mwh:,.0f} MWh"),
@@ -321,10 +317,6 @@ def monitoring():
     st.subheader("Where did this week miss?")
     st.altair_chart(miss_chart, use_container_width=True)
     st.subheader("How close were the last 10 calls?")
-    st.caption(
-        "Newest first. Difference is predicted minus actual. "
-        "The top row is still ahead, so its actual is not published yet."
-    )
     st.table(latest_prediction_table(recent, upcoming, prediction_mwh))
 
 
