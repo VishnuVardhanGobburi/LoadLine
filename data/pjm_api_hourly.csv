@@ -69827,8 +69827,12 @@ period,respondent,respondent-name,type,type-name,value,value-units
 2026-12-19T10,PJM,"PJM Interconnection, LLC",D,Demand,96829.0,megawatthours
 2026-12-19T11,PJM,"PJM Interconnection, LLC",D,Demand,97133.0,megawatthours
 2026-12-19T12,PJM,"PJM Interconnection, LLC",D,Demand,99379.0,megawatthours
-2026-12-19T13,PJM,"PJM Interconnection, LLC",D,Demand,102545,megawatthours
-2026-12-19T14,PJM,"PJM Interconnection, LLC",D,Demand,104099,megawatthours
-2026-12-19T15,PJM,"PJM Interconnection, LLC",D,Demand,105117,megawatthours
-2026-12-19T16,PJM,"PJM Interconnection, LLC",D,Demand,106031,megawatthours
+2026-12-19T13,PJM,"PJM Interconnection, LLC",D,Demand,102545.0,megawatthours
+2026-12-19T14,PJM,"PJM Interconnection, LLC",D,Demand,104099.0,megawatthours
+2026-12-19T15,PJM,"PJM Interconnection, LLC",D,Demand,105117.0,megawatthours
+2026-12-19T16,PJM,"PJM Interconnection, LLC",D,Demand,106031.0,megawatthours
 2026-12-19T17,PJM,"PJM Interconnection, LLC",D,Demand,105835,megawatthours
+2026-12-19T18,PJM,"PJM Interconnection, LLC",D,Demand,104725,megawatthours
+2026-12-19T19,PJM,"PJM Interconnection, LLC",D,Demand,104599,megawatthours
+2026-12-19T20,PJM,"PJM Interconnection, LLC",D,Demand,104533,megawatthours
+2026-12-19T21,PJM,"PJM Interconnection, LLC",D,Demand,103796,megawatthours
